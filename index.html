@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Théoneste Nizerimana | Ingénieur logiciel</title>
+    <meta name="description" content="Portfolio de Théoneste Nizerimana, ingénieur logiciel à Bujumbura (Burundi), spécialisé en frontend et mobile. React, TypeScript, Flutter, architecture SaaS, cofondateur de Kesho Innovation Center.">
+    <meta name="author" content="Théoneste Nizerimana">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f2f2fc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+
+    <!-- ==== Open Graph (aperçu lors du partage du lien) ====
+         Après le déploiement, remplace les chemins relatifs par des URL absolues
+         (ex: https://ton-domaine.com/images/hero.jpg) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Théoneste Nizerimana | Ingénieur logiciel">
+    <meta property="og:description" content="Portfolio de Théoneste Nizerimana, ingénieur logiciel à Bujumbura (Burundi), spécialisé en frontend et mobile. React, TypeScript, Flutter, architecture SaaS, cofondateur de Kesho Innovation Center.">
+    <meta property="og:image" content="images/hero.jpg">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Théoneste Nizerimana | Ingénieur logiciel">
+    <meta name="twitter:description" content="Portfolio de Théoneste Nizerimana, ingénieur logiciel à Bujumbura (Burundi), spécialisé en frontend et mobile. React, TypeScript, Flutter, architecture SaaS, cofondateur de Kesho Innovation Center.">
+    <meta name="twitter:image" content="images/hero.jpg">
+
+    <!-- ==== Favicon (monogramme intégré, aucun fichier à ajouter) ==== -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230891d1'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3ENT%3C/text%3E%3C/svg%3E">
+
+    <!-- ==== Polices ==== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=JetBrains+Mono:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <!-- ==== CSS Files ==== -->
+    <link rel="stylesheet" href="css/icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style-switcher.css">
+    <link rel="stylesheet" href="css/assistant.css">
+
+    <!-- ==== Données structurées (SEO) ==== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Théoneste Nizerimana",
+        "jobTitle": "Software Engineer",
+        "worksFor": { "@type": "Organization", "name": "Asyst Resources Ltd" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Bujumbura", "addressCountry": "BI" },
+        "sameAs": ["https://github.com/NizerImana"]
+    }
+    </script>
+
+    <!-- ==== Thème, couleur et langue appliqués avant l'affichage (évite le flash) ==== -->
+    <script>
+    (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+            var theme = localStorage.getItem('theme');
+            if (theme) d.setAttribute('data-theme', theme);
+
+            var lang = localStorage.getItem('lang');
+            if (!lang) {
+                lang = ((navigator.language || 'fr').toLowerCase().indexOf('en') === 0) ? 'en' : 'fr';
+            }
+            d.lang = lang;
+
+            var color = localStorage.getItem('theme-color');
+            d.setAttribute('data-skin', color || 'color-7');
+        } catch (e) { /* stockage indisponible */ }
+    })();
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link" data-i18n="skip">Aller au contenu principal</a>
+
+    <!-- ===================== Main Container Start ===================== -->
+    <div class="main-container">
+
+        <!-- ===================== Aside Start ===================== -->
+        <aside class="aside" id="aside">
+            <div class="logo">
+                <a href="#home" data-section="home" data-i18n-attr="aria-label:logo.aria" aria-label="Retour à l'accueil"><span>Ni</span>The</a>
+            </div>
+            <button class="nav-toggler" type="button" aria-controls="aside" aria-expanded="false" data-i18n-attr="aria-label:nav.menu" aria-label="Ouvrir ou fermer le menu">
+                <span></span>
+            </button>
+            <nav data-i18n-attr="aria-label:nav.main" aria-label="Navigation principale">
+                <ul class="nav">
+                    <li><a href="#home" data-section="home" class="active" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i><span data-i18n="nav.home">Accueil</span></a></li>
+                    <li><a href="#about" data-section="about"><i class="fa-solid fa-user" aria-hidden="true"></i><span data-i18n="nav.about">À propos</span></a></li>
+                    <li><a href="#services" data-section="services"><i class="fa-solid fa-list" aria-hidden="true"></i><span data-i18n="nav.services">Expertise</span></a></li>
+                    <li><a href="#portfolio" data-section="portfolio"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span data-i18n="nav.portfolio">Portfolio</span></a></li>
+                    <li><a href="#community" data-section="community"><i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="nav.community">Communauté</span></a></li>
+                    <li><a href="#vision" data-section="vision"><i class="fa-solid fa-rocket" aria-hidden="true"></i><span data-i18n="nav.vision">Vision</span></a></li>
+                    <li><a href="#contact" data-section="contact"><i class="fa-solid fa-comments" aria-hidden="true"></i><span data-i18n="nav.contact">Contact</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+        <!-- ===================== Aside End ===================== -->
+
+        <!-- ===================== Main Content Start ===================== -->
+        <main class="main-content" id="main">
+
+            <!-- ===================== Home Section Start ===================== -->
+            <section class="home section active" id="home" aria-labelledby="home-title">
+                <div class="container">
+                    <div class="row">
+                        <div class="home-info padd-15">
+                            <p class="kicker reveal"><span class="pulse" aria-hidden="true"></span><span data-i18n="home.available">Disponible pour de nouveaux projets</span></p>
+                            <h1 class="hello reveal" id="home-title">
+                                <span class="hello-pre" data-i18n="home.hello">Bonjour, je suis</span>
+                                <span class="name grad-text">Théoneste Nizerimana</span>
+                            </h1>
+                            <p class="my-profession reveal">
+                                <span data-i18n="home.im">Je suis</span>
+                                <span class="typing" aria-hidden="true">Développeur frontend</span>
+                                <span class="sr-only" data-i18n="home.role.sr">Ingénieur logiciel, frontend et mobile</span>
+                            </p>
+                            <p class="home-lead reveal" data-i18n="home.lead">Je conçois et développe des interfaces web et des applications SaaS claires, rapides et accessibles. Je travaille aujourd'hui sur ITAS, un système de gestion fiscale au service d'institutions publiques, et je construis des produits pour les marchés africains.</p>
+                            <div class="hero-actions reveal">
+                                <a href="#portfolio" class="btn" data-section="portfolio"><span data-i18n="home.cta.projects">Voir mes projets</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                <a href="#contact" class="btn btn-outline" data-section="contact" data-i18n="home.cta.contact">Me contacter</a>
+                            </div>
+                            <ul class="socials reveal" data-socials data-i18n-attr="aria-label:home.socials" aria-label="Réseaux et contact"></ul>
+                            <p class="visitors reveal" id="visitors" hidden>
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5C6.5 5 2.4 8.6 1 12c1.4 3.4 5.5 7 11 7s9.6-3.6 11-7c-1.4-3.4-5.5-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+                                <span><strong id="visitors-count">0</strong> <span id="visitors-label" data-i18n="visitors.label">visites</span></span>
+                            </p>
+                        </div>
+                        <div class="home-img padd-15">
+                            <div class="hero-frame">
+                                <picture>
+                                    <source srcset="images/hero.webp" type="image/webp">
+                                    <img src="images/hero.jpg" alt="Portrait de Théoneste Nizerimana" data-i18n-attr="alt:home.img.alt" width="533" height="800" fetchpriority="high" decoding="async">
+                                </picture>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- ===================== Home Section End ===================== -->
+
+            <!-- ===================== About Section Start ===================== -->
+            <section class="about section" id="about" aria-labelledby="about-title" aria-hidden="true" inert>
+                <div class="container">
+                    <div class="row">
+                        <div class="section-title padd-15">
+                            <h2 id="about-title" data-i18n="about.title">À propos</h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="about-content padd-15">
+                            <div class="row">
+                                <div class="about-text padd-15 reveal">
+                                    <h3 data-i18n-html="about.heading">Je suis Théoneste Nizerimana, <span>développeur frontend</span></h3>
+                                    <p data-i18n="about.p1"></p>
+                                    <p data-i18n="about.p2"></p>
+                                    <p data-i18n="about.p3"></p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="skills padd-15">
+                                    <h3 class="block-title reveal" data-i18n="about.skills">Compétences</h3>
+                                    <ul class="skill-badges" id="skills-list"></ul>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="education padd-15">
+                                    <h3 class="block-title" data-i18n="about.education">Formation</h3>
+                                    <div class="row">
+                                        <div class="timeline-box padd-15">
+                                            <div class="timeline shadow-soft" id="education-timeline"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="experience padd-15">
+                                    <h3 class="block-title" data-i18n="about.experience">Expérience</h3>
+                                    <div class="row">
+                                        <div class="timeline-box padd-15">
+                                            <div class="timeline shadow-soft" id="experience-timeline"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- ===================== About Section End ===================== -->
+
+            <!-- ===================== Services Section Start ===================== -->
+            <section class="service section" id="services" aria-labelledby="services-title" aria-hidden="true" inert>
+                <div class="container">
+                    <div class="row">
+                        <div class="section-title padd-15">
+                            <h2 id="services-title" data-i18n="services.title">Expertise</h2>
+                        </div>
+                    </div>
+                    <div class="row" id="services-list"></div>
+                </div>
+            </section>
+            <!-- ===================== Services Section End ===================== -->
+
+            <!-- ===================== Portfolio Section Start ===================== -->
+            <section class="portfolio section" id="portfolio" aria-labelledby="portfolio-title" aria-hidden="true" inert>
+                <div class="container">
+                    <div class="row">
+                        <div class="section-title padd-15">
+                            <h2 id="portfolio-title" data-i18n="portfolio.title">Portfolio</h2>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="portfolio-heading padd-15">
+                            <h3 data-i18n="portfolio.heading">Mes projets</h3>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="filters padd-15" role="group" data-i18n-attr="aria-label:filter.aria" aria-label="Filtrer les projets par catégorie">
+                            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" data-i18n="filter.all">Tous</button>
+                            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false" data-i18n="filter.web">Web</button>
+                            <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false" data-i18n="filter.mobile">Mobile</button>
+                            <button type="button" class="filter-btn" data-filter="saas" aria-pressed="false" data-i18n="filter.saas">SaaS</button>
+                            <button type="button" class="filter-btn" data-filter="concept" aria-pressed="false" data-i18n="filter.concept">Concepts</button>
+                        </div>
+                    </div>
+                    <div class="row" id="portfolio-grid"></div>
+                    <p class="portfolio-empty" id="portfolio-empty" data-i18n="portfolio.empty" hidden>Aucun projet dans cette catégorie pour le moment.</p>
+                </div>
+            </section>
+            <!-- ===================== Portfolio Section End ===================== -->
+
+            <!-- ===================== Project Page Start ===================== -->
+            <section class="project-page section" id="project" aria-labelledby="pp-title" aria-hidden="true" inert>
+                <div class="container">
+                    <div id="pp-root"></div>
+                </div>
+            </section>
+            <!-- ===================== Project Page End ===================== -->
+
+
+            <!-- ===================== Community Section Start ===================== -->
+            <section class="community section" id="community" aria-labelledby="community-title" aria-hidden="true" inert>
+                <div class="container">
+                    <div class="row">
+                        <div class="section-title padd-15">
+                            <h2 id="community-title" data-i18n="community.title">Communauté</h2>
+                        </div>
+                    </div>
+                    <div class="section-intro reveal">
+                        <h3 data-i18n="community.heading">Construire avec les autres</h3>
+                        <p data-i18n="community.lead">Ce que je fais en dehors du code : partager, former et faire grandir la communauté tech au Burundi.</p>
+                    </div>
+                    <div class="stats" id="stats"></div>
+                    <div class="community-list" id="community-list"></div>
+                    <div id="testimonials-block" hidden>
+                        <h3 class="block-title" data-i18n="community.testimonials">Témoignages</h3>
+                        <div class="testimonials" id="testimonials"></div>
+                    </div>
+                </div>
+            </section>
+            <!-- ===================== Community Section End ===================== -->
+
+            <!-- ===================== Vision Section Start ===================== -->
+            <section class="vision section" id="vision" aria-labelledby="vision-title" aria-hidden="true" inert>
+                <div class="container">
+                    <div class="row">
+                        <div class="section-title padd-15">
+                            <h2 id="vision-title" data-i18n="vision.title">Vision</h2>
+                        </div>
+                    </div>
+                    <div class="section-intro reveal">
+                        <h3 data-i18n="vision.heading">Là où je veux aller</h3>
+                        <p data-i18n="vision.lead">Je construis aujourd'hui des produits et une communauté. Demain, je veux fonder une entreprise qui compte pour les marchés africains.</p>
+                    </div>
+                    <h3 class="block-title" data-i18n="vision.pillars">Trois domaines clés</h3>
+                    <div class="pillars" id="pillars"></div>
+                    <div class="nexus-card reveal" id="nexus"></div>
+                    <h3 class="block-title" data-i18n="vision.roadmap">Mon chemin</h3>
+                    <ol class="roadmap" id="roadmap"></ol>
+                </div>
+            </section>
+            <!-- ===================== Vision Section End ===================== -->
+
+            <!-- ===================== Contact Section Start ===================== -->
+            <section class="contact section" id="contact" aria-labelledby="contact-title" aria-hidden="true" inert>
+                <div class="container">
+                    <div class="row">
+                        <div class="section-title padd-15">
+                            <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+                        </div>
+                    </div>
+
+                    <div class="contact-intro reveal">
+                        <h3 data-i18n="contact.heading">Parlons de votre projet</h3>
+                        <p data-i18n="contact.lead">Une idée, une offre ou une simple question ? Écrivez-moi, je lis chaque message et je réponds dès que possible.</p>
+                    </div>
+
+                    <div class="contact-grid">
+                        <!-- ==== Colonne d'informations ==== -->
+                        <div class="contact-side">
+                            <div class="status-card reveal">
+                                <span class="pulse" aria-hidden="true"></span>
+                                <div>
+                                    <strong data-i18n="home.available">Disponible pour de nouveaux projets</strong>
+                                    <span class="status-time"><i class="fa-solid fa-clock" aria-hidden="true"></i> <span data-i18n="contact.localtime">Heure à Bujumbura</span> : <time id="local-time">--:--</time></span>
+                                </div>
+                            </div>
+
+                            <ul class="contact-list">
+                                <li class="contact-row reveal">
+                                    <span class="cr-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                                    <span class="cr-text">
+                                        <small data-i18n="contact.email">E-mail</small>
+                                        <a href="mailto:nitheonesteni@gmail.com" data-site-href="email" data-site-text="email">nitheonesteni@gmail.com</a>
+                                    </span>
+                                    <button type="button" class="copy-btn" data-copy="email" aria-label="Copier" data-i18n-attr="aria-label:contact.copy"><i class="fa-solid fa-copy" aria-hidden="true"></i></button>
+                                </li>
+                                <li class="contact-row reveal">
+                                    <span class="cr-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                                    <span class="cr-text">
+                                        <small data-i18n="contact.call">Appelez-moi</small>
+                                        <a href="tel:+25762596292" data-site-href="phone" data-site-text="phone">+257 62596292</a>
+                                    </span>
+                                    <button type="button" class="copy-btn" data-copy="phone" aria-label="Copier" data-i18n-attr="aria-label:contact.copy"><i class="fa-solid fa-copy" aria-hidden="true"></i></button>
+                                </li>
+                                <li class="contact-row reveal" data-optional="whatsapp">
+                                    <span class="cr-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+                                    <span class="cr-text">
+                                        <small>WhatsApp</small>
+                                        <a href="#" data-site-href="whatsapp" target="_blank" rel="noopener noreferrer" data-i18n="contact.whatsapp">Écrire sur WhatsApp</a>
+                                    </span>
+                                </li>
+                                <li class="contact-row reveal">
+                                    <span class="cr-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                                    <span class="cr-text">
+                                        <small data-i18n="contact.location">Localisation</small>
+                                        <span>Bujumbura, Burundi</span>
+                                    </span>
+                                </li>
+                                <li class="contact-row reveal">
+                                    <span class="cr-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+                                    <span class="cr-text">
+                                        <small data-i18n="contact.github">GitHub</small>
+                                        <a href="https://github.com/NizerImana" target="_blank" rel="noopener noreferrer" data-site-href="github" data-site-text="githubLabel">github.com/NizerImana</a>
+                                    </span>
+                                </li>
+                                <li class="contact-row reveal" data-optional="linkedin">
+                                    <span class="cr-icon"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></span>
+                                    <span class="cr-text">
+                                        <small>LinkedIn</small>
+                                        <a href="#" data-site-href="linkedin" target="_blank" rel="noopener noreferrer" data-site-text="linkedinLabel">LinkedIn</a>
+                                    </span>
+                                </li>
+                            </ul>
+
+                            <dl class="contact-meta reveal">
+                                <div>
+                                    <dt><i class="fa-solid fa-globe" aria-hidden="true"></i> <span data-i18n="contact.langs">Langues</span></dt>
+                                    <dd data-i18n="contact.langs.value">Français, English</dd>
+                                </div>
+                                <div>
+                                    <dt><i class="fa-solid fa-clock" aria-hidden="true"></i> <span data-i18n="contact.tz">Fuseau horaire</span></dt>
+                                    <dd>CAT (UTC+2)</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <!-- ==== Formulaire ==== -->
+                        <form class="contact-form-card reveal" id="contact-form" novalidate>
+                            <h3 data-i18n="contact.send">Envoyez-moi un message</h3>
+                            <p class="form-lead" data-i18n="contact.send.sub">Je réponds dès que possible.</p>
+
+                            <div class="topics" role="group" aria-labelledby="topics-label">
+                                <span class="topics-label" id="topics-label" data-i18n="contact.topics">Je vous écris pour</span>
+                                <div class="topic-list">
+                                    <button type="button" class="topic-btn" data-topic="topic.project" aria-pressed="false" data-i18n="topic.project">Un projet web ou mobile</button>
+                                    <button type="button" class="topic-btn" data-topic="topic.job" aria-pressed="false" data-i18n="topic.job">Une opportunité d'emploi</button>
+                                    <button type="button" class="topic-btn" data-topic="topic.collab" aria-pressed="false" data-i18n="topic.collab">Une collaboration</button>
+                                    <button type="button" class="topic-btn" data-topic="topic.speaking" aria-pressed="false" data-i18n="topic.speaking">Une invitation à intervenir</button>
+                                    <button type="button" class="topic-btn" data-topic="topic.other" aria-pressed="false" data-i18n="topic.other">Autre chose</button>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="cf-name" data-i18n="form.name">Nom</label>
+                                    <input type="text" id="cf-name" name="name" class="form-control" autocomplete="name" maxlength="80" required>
+                                </div>
+                                <div class="field">
+                                    <label for="cf-email" data-i18n="form.email">E-mail</label>
+                                    <input type="email" id="cf-email" name="email" class="form-control" autocomplete="email" maxlength="120" required>
+                                </div>
+                                <div class="field full">
+                                    <label for="cf-subject" data-i18n="form.subject">Sujet</label>
+                                    <input type="text" id="cf-subject" name="subject" class="form-control" maxlength="120" required>
+                                </div>
+                                <div class="field full">
+                                    <label for="cf-message" data-i18n="form.message">Message</label>
+                                    <textarea id="cf-message" name="message" class="form-control" maxlength="1500" required></textarea>
+                                    <span class="char-count" id="msg-count" aria-hidden="true">0 / 1500</span>
+                                </div>
+                            </div>
+
+                            <!-- Champ piège anti-spam : doit rester vide -->
+                            <div class="hp" aria-hidden="true">
+                                <label for="cf-company">Company</label>
+                                <input type="text" id="cf-company" name="company" tabindex="-1" autocomplete="off">
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn" id="form-submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> <span data-i18n="form.submit">Envoyer le message</span></button>
+                                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                            </div>
+                        </form>
+                    </div>
+
+                    <p class="site-footer">&copy; <span id="year">2026</span> Théoneste Nizerimana. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+                </div>
+            </section>
+            <!-- ===================== Contact Section End ===================== -->
+
+        </main>
+        <!-- ===================== Main Content End ===================== -->
+    </div>
+    <!-- ===================== Main Container End ===================== -->
+
+    <!-- ===================== Style Switcher Start ===================== -->
+    <div class="style-switcher" id="style-switcher">
+        <button type="button" class="style-switcher-toggler s-icon" aria-expanded="false" aria-controls="style-switcher" data-i18n-attr="aria-label:switcher.toggle" aria-label="Ouvrir les réglages d'affichage">
+            <i class="fa-solid fa-gear fa-spin" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="day-night s-icon" aria-label="Activer le mode sombre">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="lang-toggle s-icon" aria-label="Passer le site en anglais">
+            <span aria-hidden="true">EN</span>
+        </button>
+        <h4 data-i18n="switcher.colors">Couleurs du thème</h4>
+        <div class="colors" role="group" data-i18n-attr="aria-label:switcher.colors" aria-label="Couleurs du thème">
+            <button type="button" class="color-7" data-color="color-7" aria-pressed="true" data-i18n-attr="aria-label:color.sky" aria-label="Bleu ciel"></button>
+            <button type="button" class="color-6" data-color="color-6" aria-pressed="false" data-i18n-attr="aria-label:color.navy" aria-label="Bleu marine"></button>
+            <button type="button" class="color-4" data-color="color-4" aria-pressed="false" data-i18n-attr="aria-label:color.blue" aria-label="Bleu"></button>
+            <button type="button" class="color-9" data-color="color-9" aria-pressed="false" data-i18n-attr="aria-label:color.teal" aria-label="Turquoise"></button>
+            <button type="button" class="color-3" data-color="color-3" aria-pressed="false" data-i18n-attr="aria-label:color.green" aria-label="Vert"></button>
+            <button type="button" class="color-10" data-color="color-10" aria-pressed="false" data-i18n-attr="aria-label:color.amber" aria-label="Jaune"></button>
+            <button type="button" class="color-2" data-color="color-2" aria-pressed="false" data-i18n-attr="aria-label:color.orange" aria-label="Orange"></button>
+            <button type="button" class="color-1" data-color="color-1" aria-pressed="false" data-i18n-attr="aria-label:color.red" aria-label="Rouge"></button>
+            <button type="button" class="color-5" data-color="color-5" aria-pressed="false" data-i18n-attr="aria-label:color.pink" aria-label="Rose"></button>
+            <button type="button" class="color-8" data-color="color-8" aria-pressed="false" data-i18n-attr="aria-label:color.violet" aria-label="Violet"></button>
+        </div>
+    </div>
+    <!-- ===================== Style Switcher End ===================== -->
+
+    <!-- ===================== JS Files ===================== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/3.0.0/typed.umd.js" defer></script>
+    <script src="js/brands.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/project-details.js" defer></script>
+    <script src="js/i18n.js" defer></script>
+    <script src="js/style-switcher.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/assistant.js" defer></script>
+</body>
+</html>

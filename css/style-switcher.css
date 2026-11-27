@@ -1,0 +1,198 @@
+/* ===================================================================
+   Panneau de réglages : thème clair/sombre, langue, couleurs
+   =================================================================== */
+.style-switcher{
+    position: fixed;
+    right: 0;
+    top: 60px;
+    padding: 15px;
+    width: 200px;
+    border: 1px solid var(--bg-black-50);
+    background: var(--bg-black-100);
+    z-index: 101;
+    border-radius: 5px;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    transform: translateX(100%);
+    visibility: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.style-switcher.open{
+    transform: translateX(-25px);
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.style-switcher .s-icon{
+    position: absolute;
+    height: 40px;
+    width: 40px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    background: var(--bg-black-100);
+    color: var(--text-black-900);
+    right: 100%;
+    border: 1px solid var(--bg-black-50);
+    margin-right: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    visibility: visible;
+}
+
+.style-switcher .s-icon:hover{
+    border-color: var(--skin-color);
+    color: var(--skin-color);
+}
+
+.style-switcher .s-icon i{
+    line-height: 1;
+}
+
+.style-switcher .style-switcher-toggler{
+    top: 0;
+}
+
+.style-switcher .day-night{
+    top: 55px;
+}
+
+.style-switcher .lang-toggle{
+    top: 110px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.style-switcher h4{
+    margin: 0 0 10px;
+    color: var(--text-black-700);
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.style-switcher .colors{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px 8px;
+    justify-items: center;
+}
+
+.style-switcher .colors button{
+    display: inline-block;
+    height: 30px;
+    width: 30px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.style-switcher .colors button:hover{
+    transform: scale(1.12);
+}
+
+.style-switcher .colors button[aria-pressed="true"]{
+    border-color: var(--text-black-900);
+    box-shadow: inset 0 0 0 2px var(--bg-black-100);
+}
+
+.style-switcher .color-1{
+    background: #ec1839;
+}
+
+.style-switcher .color-2{
+    background: #fa5b0f;
+}
+
+.style-switcher .color-3{
+    background: #37b182;
+}
+
+.style-switcher .color-4{
+    background: #1854b4;
+}
+
+.style-switcher .color-5{
+    background: #f021b2;
+}
+
+.style-switcher .color-6{
+    background: #1e3a8a;
+}
+
+.style-switcher .color-8{
+    background: #7c3aed;
+}
+
+.style-switcher .color-9{
+    background: #0d9488;
+}
+
+.style-switcher .color-10{
+    background: #e0a100;
+}
+
+.style-switcher .color-7{
+    background: #0891d1;
+}
+
+/* ===================== Tablettes et mobiles ===================== */
+/* Les trois boutons forment une rangée dans la barre supérieure,
+   le panneau des couleurs s'ouvre en dessous. */
+@media (max-width: 1199px){
+    .style-switcher{
+        top: 64px;
+        right: 12px;
+        width: 220px;
+        padding: 15px;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        transform: none;
+        transition: visibility 0s linear 0.3s;
+    }
+
+    .style-switcher.open{
+        transform: none;
+        transition-delay: 0s;
+    }
+
+    .style-switcher::before{
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--bg-black-100);
+        border: 1px solid var(--bg-black-50);
+        border-radius: 12px;
+        box-shadow: var(--shadow-soft);
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .style-switcher.open::before{
+        opacity: 1;
+        transform: none;
+    }
+
+    .style-switcher .s-icon{
+        right: 0;
+        margin-right: 0;
+        top: -52px;
+    }
+
+    .style-switcher .day-night{
+        right: 48px;
+        top: -52px;
+    }
+
+    .style-switcher .lang-toggle{
+        right: 96px;
+        top: -52px;
+    }
+}
