@@ -3652,3 +3652,825 @@ body.on-project .style-switcher{
         padding: 8px 14px;
     }
 }
+
+/* ===================== Mobile : page unique qui défile + cartes horizontales ===================== */
+body.stacked .section:not(#project){
+    position: relative;
+    left: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    z-index: auto;
+    overflow: visible;
+    animation: none !important;
+    padding: 0 16px;
+    scroll-margin-top: 64px;
+}
+
+body.stacked .section:not(#project) .container{
+    padding-top: 40px;
+    padding-bottom: 28px;
+}
+
+body.stacked #home .container{
+    padding-top: 92px;
+}
+
+body.stacked #project{
+    display: none;
+    position: relative;
+    left: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    overflow: visible;
+    animation: none !important;
+    min-height: 100vh;
+}
+
+body.stacked.on-project #project{
+    display: block;
+}
+
+body.stacked.on-project .section:not(#project){
+    display: none;
+}
+
+body.stacked .section:not(#project) + .section:not(#project){
+    border-top: 1px solid var(--bg-black-50);
+}
+
+/* Rangées de cartes : défilement horizontal avec accroche */
+body.h-mode .h-scroll{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    margin: 0 -16px;
+    padding: 6px 16px 20px;
+    scroll-padding: 0 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--skin-color) transparent;
+}
+
+body.h-mode .h-scroll::-webkit-scrollbar{
+    height: 4px;
+}
+
+body.h-mode .h-scroll::-webkit-scrollbar-thumb{
+    background: var(--skin-color);
+    border-radius: 4px;
+}
+
+body.h-mode .h-scroll > *,
+body.h-mode .service .service-item.h-item,
+body.h-mode .portfolio .portfolio-item{
+    position: relative;
+    flex: 0 0 82%;
+    max-width: 82%;
+    width: 82%;
+    margin: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+body.h-mode .h-scroll > [hidden]{
+    display: none;
+}
+
+body.h-mode #services-list.h-scroll,
+body.h-mode #portfolio-grid.h-scroll{
+    margin-left: -16px;
+    margin-right: -16px;
+}
+
+/* toutes les cartes d'une rangée ont la même hauteur (celle de la plus haute) */
+body.h-mode .h-scroll{
+    align-items: stretch;
+}
+
+body.h-mode .h-scroll > *{
+    height: auto;
+    align-self: stretch;
+}
+
+body.h-mode .h-scroll > .service-item,
+body.h-mode .h-scroll > .portfolio-item{
+    display: flex;
+}
+
+body.h-mode .h-scroll .service-item-inner,
+body.h-mode .h-scroll .portfolio-card{
+    flex: 1 1 auto;
+    height: auto;
+    width: 100%;
+}
+
+body.h-mode #stats.h-scroll > *{
+    flex: 0 0 56%;
+    max-width: 56%;
+    width: 56%;
+}
+
+/* Écrans moyens : marges un peu plus larges */
+@media (min-width: 640px){
+    body.stacked .section:not(#project){
+        padding: 0 30px;
+    }
+}
+
+/* Plus de barre de défilement : pointillés sous les rangées */
+body.h-mode .h-scroll{
+    scrollbar-width: none;
+}
+
+body.h-mode .h-scroll::-webkit-scrollbar{
+    display: none;
+    height: 0;
+}
+
+.h-dots{
+    display: none;
+}
+
+body.h-mode .h-dots{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin: -6px 0 18px;
+}
+
+body.h-mode .h-dots[hidden]{
+    display: none;
+}
+
+.h-dot{
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--bg-black-50);
+    cursor: pointer;
+    transition: width 0.35s var(--ease), background 0.35s;
+}
+
+.h-dot.on{
+    width: 22px;
+    background: var(--skin-color);
+}
+
+body.h-mode .h-dots{
+    position: relative;
+    z-index: 2;
+}
+
+.h-dot{
+    background: color-mix(in srgb, var(--text-black-700) 30%, transparent);
+}
+
+.h-dot.on{
+    background: var(--skin-color);
+}
+
+body.h-mode .h-scroll > .service-item,
+body.h-mode .h-scroll > .portfolio-item{
+    padding: 0;
+}
+
+/* ===================== Version téléphone : comportement d'application ===================== */
+.tabbar{
+    display: none;
+}
+
+body.h-mode{
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.h-mode a,
+body.h-mode button{
+    touch-action: manipulation;
+}
+
+body.h-mode:not(.on-project){
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+body.h-mode:not(.on-project) .tabbar{
+    display: flex;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 80;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--bg-black-100) 88%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--bg-black-50);
+    box-shadow: 0 16px 38px -14px rgba(30, 30, 60, 0.4);
+}
+
+.tabbar a{
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 2px 7px;
+    border-radius: 18px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--text-black-700);
+    transition: background 0.25s, color 0.25s;
+}
+
+.tabbar a i{
+    width: 19px;
+    height: 19px;
+}
+
+.tabbar a span{
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tabbar a.active{
+    color: var(--skin-color);
+    background: var(--skin-soft);
+}
+
+body.h-mode:not(.on-project) .ai-fab{
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    right: 16px;
+}
+
+/* En-tête plus doux */
+body.h-mode::after{
+    background: color-mix(in srgb, var(--bg-black-900) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+/* Accueil : profil centré, comme un écran d'application */
+body.h-mode #home .container{
+    min-height: 100svh;
+    padding-top: 84px;
+    padding-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+body.h-mode #home .row{
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+}
+
+body.h-mode #home .home-info,
+body.h-mode #home .home-img{
+    padding: 0;
+}
+
+body.h-mode #home .home-img{
+    order: -1;
+    margin: 0 0 20px;
+}
+
+body.h-mode .hero-frame{
+    display: block;
+    width: 128px;
+    height: 128px;
+    margin: 0 auto;
+    border-radius: 50%;
+    animation: none;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--skin-color), var(--accent-2, var(--skin-color)));
+    box-shadow: 0 14px 30px -12px var(--skin-shadow);
+}
+
+body.h-mode .hero-frame picture{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+body.h-mode .home .home-img picture::before,
+body.h-mode .home .home-img picture::after{
+    display: none;
+}
+
+body.h-mode .home .home-img img{
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: 50% 12%;
+    border-radius: 50%;
+    border: 3px solid var(--bg-black-900);
+    box-shadow: none;
+}
+
+body.h-mode .hello{
+    font-size: 34px;
+    line-height: 1.12;
+}
+
+body.h-mode .home-lead{
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 auto 22px;
+}
+
+body.h-mode .hero-actions{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    justify-content: stretch;
+}
+
+body.h-mode .hero-actions .btn{
+    flex: none;
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+}
+
+body.h-mode #home .socials{
+    justify-content: center;
+}
+
+body.h-mode #home .visitors{
+    justify-content: center;
+}
+
+/* Sections : rythme plus serré */
+body.h-mode .section:not(#project) .container{
+    padding-top: 34px;
+    padding-bottom: 14px;
+}
+
+body.h-mode .section:not(#home) .section-title{
+    margin-bottom: 26px;
+}
+
+body.h-mode .section-title h2{
+    font-size: 27px;
+}
+
+body.h-mode .section-intro h3,
+body.h-mode .portfolio-heading h3{
+    font-size: 20px;
+}
+
+body.h-mode .section:not(#project) + .section:not(#project){
+    border-top: 0;
+}
+
+body.h-mode .section:not(#project):not(#home)::before{
+    content: "";
+    display: block;
+    height: 1px;
+    margin: 0 8px;
+    background: linear-gradient(90deg, transparent, var(--bg-black-50), transparent);
+}
+
+/* Formulaires : cibles tactiles confortables, pas de zoom iOS */
+body.h-mode input,
+body.h-mode textarea,
+body.h-mode select{
+    font-size: 16px;
+}
+
+body.h-mode .contact .form-actions .btn,
+body.h-mode .btn{
+    min-height: 46px;
+}
+
+body.h-mode .filters{
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+}
+
+body.h-mode .filters::-webkit-scrollbar{
+    display: none;
+}
+
+body.h-mode .filter-btn{
+    flex: none;
+}
+
+body.h-mode #home .container{
+    padding-bottom: 128px;
+}
+
+body.h-mode .hero-frame{
+    width: 112px;
+    height: 112px;
+}
+
+body.h-mode #home .home-img{
+    margin-bottom: 16px;
+}
+
+body.h-mode .home-lead{
+    font-size: 14.5px;
+    margin-bottom: 18px;
+}
+
+body.h-mode:not(.on-project) .tabbar{
+    left: 8px;
+    right: 8px;
+    padding: 5px;
+    gap: 0;
+}
+
+.tabbar a{
+    font-size: 10px;
+    padding: 8px 0 7px;
+    letter-spacing: -0.01em;
+}
+
+body.h-mode #home .container{
+    align-items: flex-start;
+    padding-top: 78px;
+}
+
+.tabbar a{
+    font-size: 9.5px;
+    letter-spacing: -0.02em;
+}
+
+body.h-mode #home.section .container{
+    padding-top: 84px;
+    padding-bottom: 128px;
+    align-items: flex-start;
+}
+
+.tabbar a{
+    flex: 1 1 auto;
+    padding: 8px 5px 7px;
+}
+
+body.h-mode:not(.on-project) .ai-fab{
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+}
+
+body.h-mode #home.section .container{
+    padding-top: 76px;
+}
+
+body.h-mode .hero-frame{
+    width: 104px;
+    height: 104px;
+}
+
+body.h-mode .hello{
+    font-size: 32px;
+}
+
+body.h-mode .home-lead{
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+/* ===================== Téléphone : sans en-tête, réglages en feuille du bas ===================== */
+body.h-mode::after{
+    display: none;
+}
+
+body.h-mode .aside{
+    display: none;
+}
+
+body.h-mode .section:not(#project){
+    scroll-margin-top: 0;
+}
+
+body.h-mode #home.section .container{
+    padding-top: 40px;
+}
+
+.tab-settings{
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 5px 7px;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    color: var(--text-black-700);
+    font: 500 9.5px 'Poppins', sans-serif;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+}
+
+.tab-settings i{
+    width: 19px;
+    height: 19px;
+}
+
+body.h-mode .style-switcher.open ~ .tabbar .tab-settings{
+    color: var(--skin-color);
+    background: var(--skin-soft);
+}
+
+body.h-mode .style-switcher{
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    padding: 18px 16px 16px;
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--bg-black-100) 94%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 50px -16px rgba(30, 30, 60, 0.45);
+    transform: translateY(24px);
+    opacity: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    transition: transform 0.3s var(--ease), opacity 0.25s ease, visibility 0s linear 0.3s;
+}
+
+body.h-mode .style-switcher.open{
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+}
+
+body.h-mode .style-switcher .style-switcher-toggler{
+    display: none;
+}
+
+body.h-mode .style-switcher .s-icon{
+    position: static;
+    width: auto;
+    height: 46px;
+    margin: 0;
+    padding: 0 14px;
+    border-radius: 14px;
+    display: inline-flex;
+    gap: 10px;
+    justify-content: flex-start;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+}
+
+body.h-mode .style-switcher .s-icon::after{
+    content: attr(aria-label);
+    font-size: 12.5px;
+    line-height: 1.25;
+    text-align: left;
+}
+
+body.h-mode .style-switcher .lang-toggle span{
+    font-size: 13px;
+    font-weight: 600;
+}
+
+body.h-mode .style-switcher h4{
+    grid-column: 1 / -1;
+    margin: 6px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-black-700);
+}
+
+body.h-mode .style-switcher .colors{
+    grid-column: 1 / -1;
+}
+
+body.h-mode .style-switcher button.style-switcher-toggler{
+    display: none;
+}
+
+body.h-mode .style-switcher h4{
+    text-transform: none;
+}
+
+/* ===================== Feuille de réglages (téléphone) ===================== */
+body.h-mode .style-switcher{
+    display: none !important;
+}
+
+.sheet-wrap{
+    position: fixed;
+    inset: 0;
+    z-index: 140;
+}
+
+.sheet-wrap[hidden]{
+    display: none;
+}
+
+html.sheet-lock{
+    overflow: hidden;
+}
+
+.sheet-backdrop{
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 14, 28, 0.5);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sheet{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 88svh;
+    overflow-y: auto;
+    padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    border-radius: 28px 28px 0 0;
+    background: var(--bg-black-100);
+    border: 1px solid var(--bg-black-50);
+    border-bottom: 0;
+    box-shadow: 0 -20px 60px -20px rgba(12, 14, 28, 0.5);
+    transform: translateY(100%);
+    transition: transform 0.38s var(--ease);
+}
+
+.sheet-wrap.open .sheet-backdrop{
+    opacity: 1;
+}
+
+.sheet-wrap.open .sheet{
+    transform: none;
+}
+
+.sheet-grab{
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 14px;
+    border-radius: 4px;
+    background: var(--bg-black-50);
+    background: color-mix(in srgb, var(--text-black-700) 35%, transparent);
+}
+
+.sheet-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.sheet-head h3{
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-black-900);
+}
+
+.sheet-close{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--bg-black-50);
+    color: var(--text-black-900);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.sheet-close i{
+    width: 16px;
+    height: 16px;
+}
+
+.sheet-group{
+    margin-top: 22px;
+}
+
+.sheet-label{
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-black-700);
+}
+
+.seg{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--bg-black-50);
+}
+
+.seg button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-black-700);
+    font: 500 15px 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.seg button i{
+    width: 17px;
+    height: 17px;
+}
+
+.seg button[aria-pressed="true"]{
+    background: var(--skin-color);
+    color: #fff;
+    box-shadow: 0 8px 18px -8px var(--skin-shadow);
+}
+
+.swatches{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px 8px;
+    justify-items: center;
+}
+
+.swatches button{
+    position: relative;
+    width: 100%;
+    max-width: 52px;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+    border: 3px solid var(--bg-black-100);
+    box-shadow: 0 0 0 1px var(--bg-black-50);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+
+.swatches button i{
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.2s, transform 0.25s var(--ease);
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.swatches button[aria-pressed="true"]{
+    box-shadow: 0 0 0 2px var(--text-black-900);
+    transform: scale(1.04);
+}
+
+.swatches button[aria-pressed="true"] i{
+    opacity: 1;
+    transform: none;
+}
+
+.swatch-name{
+    margin-top: 14px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-black-900);
+}
+
+.tab-settings.on{
+    color: var(--skin-color);
+    background: var(--skin-soft);
+}
+
+@media (prefers-reduced-motion: reduce){
+    .sheet,
+    .sheet-backdrop{
+        transition: none;
+    }
+}

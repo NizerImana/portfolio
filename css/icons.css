@@ -268,3 +268,7 @@
 .fa-pause{
     --i: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='black'%3E%3Cpath%20d='M6%204h4v16H6zM14%204h4v16h-4z'/%3E%3C/svg%3E");
 }
+
+.fa-sliders{
+    --i: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%206h9M17%206h3M4%2012h3M11%2012h9M4%2018h11M19%2018h1'/%3E%3Ccircle%20cx='15'%20cy='6'%20r='2'/%3E%3Ccircle%20cx='9'%20cy='12'%20r='2'/%3E%3Ccircle%20cx='17'%20cy='18'%20r='2'/%3E%3C/svg%3E");
+}
