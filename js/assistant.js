@@ -336,7 +336,7 @@
         sendBtn.setAttribute('aria-label', t.send);
         stopBtn.setAttribute('aria-label', t.stop);
         stopBtn.title = t.stop;
-        var model = cfg.endpoint ? (cfg.model || 'IA') : 'Claude';
+        var model = apiUrl() ? String(cfg.model || 'IA').split('/').pop() : 'Claude';
         $('.ai-foot', panel).textContent = t.note + ' · ' + t.powered + ' ' + model;
         chips.innerHTML = t.suggestions.map(function (s) {
             return '<button type="button" data-q="' + esc(s[1]) + '">' + esc(s[0]) + '</button>';
@@ -513,16 +513,35 @@
     }
 
     function stream(msgs, onText, signal) {
-        if (cfg.endpoint && typeof fetch === 'function') return streamApi(msgs, onText, signal);
+        if (apiUrl() && typeof fetch === 'function') {
+            var sample = window.claude && typeof window.claude.use === 'function';
+            return streamApi(msgs, onText, signal).catch(function (err) {
+                if (sample && err && err.name !== 'AbortError') return streamSample(msgs, onText, signal);
+                throw err;
+            });
+        }
         if (window.claude && typeof window.claude.use === 'function') return streamSample(msgs, onText, signal);
         return Promise.reject(new Error('no-provider'));
     }
 
-    /* Proxy compatible OpenAI / Groq (SSE) */
+    /* Adresse de l'API : proxy (endpoint) ou appel direct à Groq si une clé est fournie dans data.js */
+    function apiUrl() {
+        return cfg.endpoint || (cfg.apiKey ? 'https://api.groq.com/openai/v1/chat/completions' : '');
+    }
+
+    /* Compatible OpenAI / Groq (SSE) */
     function streamApi(msgs, onText, signal) {
-        var body = { messages: [{ role: 'system', content: systemPrompt() }].concat(msgs) };
-        return fetch(cfg.endpoint, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: signal
+        var all = [{ role: 'system', content: systemPrompt() }].concat(msgs);
+        var headers = { 'Content-Type': 'application/json' };
+        var body;
+        if (!cfg.endpoint && cfg.apiKey) {
+            headers.Authorization = 'Bearer ' + cfg.apiKey;
+            body = { model: cfg.model || 'openai/gpt-oss-120b', messages: all, stream: true, temperature: 0.6, max_completion_tokens: 1400, reasoning_effort: 'low' };
+        } else {
+            body = { messages: all };
+        }
+        return fetch(apiUrl(), {
+            method: 'POST', headers: headers, body: JSON.stringify(body), signal: signal
         }).then(function (r) {
             if (!r.ok || !r.body) throw new Error('http');
             var reader = r.body.getReader(), dec = new TextDecoder(), buf = '', acc = '';
@@ -565,7 +584,7 @@
     function init() {
         load();
         build();
-        if (!cfg.endpoint && !(window.claude && typeof window.claude.use === 'function')) {
+        if (!apiUrl() && !(window.claude && typeof window.claude.use === 'function')) {
             /* aucun fournisseur : le bouton reste visible et explique comment connecter l'assistant */
         }
     }

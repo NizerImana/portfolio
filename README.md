@@ -17,3 +17,8 @@ Assistant IA (chatbot + copilote)
   et ALLOWED_ORIGIN (l'adresse de ton site), puis colle l'URL du Worker dans js/data.js > assistant.endpoint.
 - Modèle utilisé par le proxy : openai/gpt-oss-120b (modifiable dans le Worker).
 - L'assistant s'appuie sur js/data.js : mets-le à jour et l'assistant suit.
+
+## Assistant IA : clé API directement dans `js/data.js`
+
+`assistant.apiKey` contient la clé Groq : le navigateur appelle `api.groq.com` sans serveur intermédiaire.
+Attention : sur un dépôt public, tout visiteur peut lire cette clé. Pour la protéger, laisse `apiKey` vide et utilise `server/assistant-worker.js` (voir `assistant.endpoint`).
