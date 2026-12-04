@@ -44,11 +44,13 @@ window.SITE = {
     /* ---------- Assistant IA (chatbot + copilote) ----------
        La clé API ne doit JAMAIS être mise ici : tout le monde pourrait la lire et l'utiliser.
        Déploie server/assistant-worker.js (voir ce fichier), puis colle l'URL du Worker dans endpoint.
-       Tant que endpoint est vide, l'assistant fonctionne seulement dans l'aperçu claude.ai. */
+       Si apiKey est renseignée, le navigateur appelle Groq directement (la clé est alors lisible par tout visiteur).
+       Tant qu'il n'y a ni endpoint ni apiKey, l'assistant fonctionne seulement dans l'aperçu claude.ai. */
     assistant: {
         enabled: true,
         endpoint: "",
-        model: "gpt-oss-120b"
+        apiKey: "",
+        model: "openai/gpt-oss-120b"
     },
 
     /* ---------- Chiffres ---------- */
